@@ -309,7 +309,6 @@ install_gnome_extensions() {
           }
         }
     done
-
       gext disable ubuntu-dock@ubuntu.com || true
       gext enable hidetopbar@mathieu.bidon.ca || true
 }
@@ -426,7 +425,18 @@ apply_settings() {
 	#apply user themes
 	gsettings set org.gnome.shell.extensions.user-theme name "MacTahoe-Dark"
 
-    dbus-run-session -- gnome-shell --nested --wayland #reload wayland session
+    #apply dash-to-dock settings
+    gsettings org.gnome.shell.extensions.dash-to-dock dash-max-icon-size 24
+    gsettings org.gnome.shell.extensions.dash-to-dock pressure-threshold 50
+    gsettings org.gnome.shell.extensions.dash-to-dock autohide-in-fullscreen true
+    gsettings org.gnome.shell.extensions.dash-to-dock hide-delay 0.30
+    gsettings org.gnome.shell.extensions.dash-to-dock show-apps-at-top true
+    gsettings org.gnome.shell.extensions.dash-to-dock default-windows-preview-to-open true
+    gsettings org.gnome.shell.extensions.dash-to-dock scroll-action cycle-windows
+
+    #apply rounded corners settings
+    
+
 }
 
 main() {
