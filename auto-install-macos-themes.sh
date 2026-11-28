@@ -311,6 +311,10 @@ install_gnome_extensions() {
     done
       gext disable ubuntu-dock@ubuntu.com || true
       gext enable hidetopbar@mathieu.bidon.ca || true
+
+	  sudo cp ~/.local/share/gnome-shell/extensions/extname/schemas/org.gnome.shell.extensions.extname.gschema.xml \
+	  /usr/share/glib-2.0/schemas/ &&
+	  sudo glib-compile-schemas /usr/share/glib-2.0/schemas/
 }
 
 install_theme() {
