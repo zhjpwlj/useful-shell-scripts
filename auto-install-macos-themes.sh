@@ -69,7 +69,7 @@ check_compatible() {
 		echo -e "${S}curl exists. Proceeding.."
 	else
 		echo -e "${W}curl doesn't exist. installing..."
-		sudo apt -qq -y install curl || {
+		sudo apt-get -qq -y install curl || {
 			echo -e "${E}Failed to install curl via apt."
 			exit 1
 		}
@@ -135,11 +135,11 @@ install_required_softs() {
         gnome-shell-extension-autohidetopbar #autohide top bar extension
         )
     
-    sudo apt -q update
+    sudo apt-get -q update
     
     for package in "${REQUIRED_PACKAGES[@]}"; do
         echo -e "${L}Installing software $package..."
-        sudo apt -qq -y install "$package" &> /dev/null && echo -e "${L}Package $package is installled. moving to the next one... " || {
+        sudo apt-get -qq -y install "$package" &> /dev/null && echo -e "${L}Package $package is installled. moving to the next one... " || {
           echo -e "${E}Failed to install package $package"
 		  echo -e "${L}Continuing anyways..."
           continue
@@ -184,7 +184,7 @@ install_required_softs() {
         curl -fsSL https://repo.charm.sh/apt/gpg.key | sudo gpg --dearmor -o /etc/apt/keyrings/charm.gpg
     fi
     echo "deb [signed-by=/etc/apt/keyrings/charm.gpg] https://repo.charm.sh/apt/ * *" | sudo tee /etc/apt/sources.list.d/charm.list
-    sudo apt update && sudo apt install gum
+    sudo apt-get -q update && sudo apt-get -q install gum -y
 
 }
 
@@ -312,6 +312,7 @@ install_gnome_extensions() {
       gext disable ubuntu-dock@ubuntu.com || true
       gext enable hidetopbar@mathieu.bidon.ca || true
 
+	  sudo mkdir -p /usr/share/glib-2.0/schemas/
 	  sudo cp ~/.local/share/gnome-shell/extensions/extname/schemas/org.gnome.shell.extensions.extname.gschema.xml \
 	  /usr/share/glib-2.0/schemas/ &&
 	  sudo glib-compile-schemas /usr/share/glib-2.0/schemas/
@@ -425,6 +426,7 @@ apply_settings() {
 	gsettings set org.gnome.desktop.interface color-scheme "prefer-dark"
 	gsettings set org.gnome.desktop.wm.preferences button-layout 'close,maximize,minimize:'
 
+	update-alternatives --set gdm-theme.gresource /usr/share/gnome-shell/theme/Yaru/gnome-shell-theme.gresource
 	
 	#apply user themes
 	gsettings set org.gnome.shell.extensions.user-theme name "MacTahoe-Dark"
